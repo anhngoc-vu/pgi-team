@@ -10,7 +10,18 @@
 <meta property="og:title" content="PGI Team Task">
 <meta property="og:site_name" content="PGI Team Task">
 <meta property="og:type" content="website">
-<noscript><meta http-equiv="refresh" content="0; url=https://task.rihouse.io.vn/"></noscript>
-<script>location.replace("https://task.rihouse.io.vn/" + location.search)</script>
-<p><a href="https://task.rihouse.io.vn/">Mở PGI Team Task</a></p>
+<noscript><meta http-equiv="refresh" content="0; url=https://script.google.com/macros/s/AKfycbykDewmR2kOyVQ441LtI8We2PROmVNgciAQMGjLCr90mhg4t1Vj1RYgSuUAkQZt4B30vg/exec"></noscript>
+<p>Đang mở PGI Team Task…</p>
+<p><a href="https://task.rihouse.io.vn/">Bản chính</a> · <a href="https://script.google.com/macros/s/AKfycbykDewmR2kOyVQ441LtI8We2PROmVNgciAQMGjLCr90mhg4t1Vj1RYgSuUAkQZt4B30vg/exec">Bản dự phòng (Google)</a></p>
+<script>
+/* NAS trả lời thì vào bản chính, mất điện hay mất mạng thì sang bản Google (dùng chung Google Sheet). */
+(function () {
+  var nas = "https://task.rihouse.io.vn/", google = "https://script.google.com/macros/s/AKfycbykDewmR2kOyVQ441LtI8We2PROmVNgciAQMGjLCr90mhg4t1Vj1RYgSuUAkQZt4B30vg/exec";
+  function go(url) { location.replace(url + location.search); }
+  var stop = new AbortController();
+  setTimeout(function () { stop.abort(); }, 4000);
+  fetch(nas + "health", { cache: "no-store", signal: stop.signal })
+    .then(function (res) { go(res.ok ? nas : google); }, function () { go(google); });
+})();
+</script>
 </html>
